@@ -3,11 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { AppWindow, ListGroup, ListItem, ListButtonItem } from '@/components/Templates';
 import { useAppData } from '@/contexts/useAppData';
 import { useLoading } from '@/contexts/useLoading';
+import { sortPlayersByRecent } from '@/utils/sortPlayersByRecent';
 
 export const LogAddPage = () => {
 	const navigate = useNavigate();
 	const { loading, startLoading, endLoading } = useLoading();
-	const { players, addLog } = useAppData();
+	const { players, logs, addLog } = useAppData();
+	const sortedPlayers = sortPlayersByRecent(players, logs);
 	const [error, setError] = useState<string | null>(null);
 	const playerIDs: string[] = [];
 	const setPlayerIDs: Dispatch<SetStateAction<string>>[] = [];
@@ -42,7 +44,7 @@ export const LogAddPage = () => {
 								<option disabled value=''>
 									名前を選択
 								</option>
-								{players.map((player) => (
+								{sortedPlayers.map((player) => (
 									<option key={player.id} value={player.id}>
 										{player.name}
 									</option>
