@@ -1,5 +1,6 @@
 import { type Log } from '@/contexts/useAppData';
 import { formatDate } from '@/utils/formatDate';
+import { isDateInRange } from '@/utils/isDateInRange';
 
 export type GraphData = {
 	label: string;
@@ -30,8 +31,7 @@ export const calculateGraphData = (logs: Log[], playerID: string, filterFrom: st
 
 	return graphData
 		// フィルターが設定されていたら範囲外のみ抽出
-		.filter((data) => !filterFrom || filterFrom < data.label)
-		.filter((data) => !filterTo || data.label < filterTo);
+		.filter((data) => isDateInRange(data.label, filterFrom, filterTo));
 };
 
 export type RelativeGraphData = {
@@ -67,8 +67,7 @@ export const calculateRelativeGraphData = (logs: Log[], playerIDs: string[], fil
 
 	const filterGraphData = graphData
 		// フィルターが設定されていたら範囲外のみ抽出
-		.filter((data) => !filterFrom || filterFrom < data.label)
-		.filter((data) => !filterTo || data.label < filterTo);
+		.filter((data) => isDateInRange(data.label, filterFrom, filterTo));
 
 	if (!isNormalize) {
 		return filterGraphData;

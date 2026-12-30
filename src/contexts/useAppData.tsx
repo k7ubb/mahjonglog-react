@@ -16,6 +16,8 @@ import {
 	deleteFirestorePlayer
 } from '@/repository/playerRepository';
 import { calculateRegisterScore } from '@/utils/calculateRegisterScore';
+import { formatDate } from '@/utils/formatDate';
+import { isDateInRange } from '@/utils/isDateInRange';
 
 export type Player = {
 	id: string;
@@ -109,9 +111,7 @@ export const AppDataProvider = ({ children }: { children: ReactNode }) => {
 	useEffect(() => {
 		if (status !== 'login') { return; }
 		if (filterFrom && filterTo) {
-			const from = new Date(filterFrom).getTime();
-			const to = new Date(filterTo).getTime();
-			setFilteredLogs(logs.filter((log) => from <= log.date && log.date <= to));
+			setFilteredLogs(logs.filter((log) => isDateInRange(formatDate(new Date(log.date)), filterFrom, filterTo)));
 		} else {
 			setFilteredLogs(logs);
 		}
