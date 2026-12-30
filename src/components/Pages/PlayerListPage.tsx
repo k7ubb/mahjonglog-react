@@ -29,6 +29,11 @@ export const PlayerListPage = () => {
 			(personalScores[player.id] = calculatePersonalScore(filteredLogs, player, isFilterEnabled)),
 	);
 
+	// フィルター使用中は、期間内に対局のないプレイヤーを表示しない
+	const visiblePlayers = isFilterEnabled
+		? players.filter((player) => personalScores[player.id].count > 0)
+		: players;
+
 	return (
 		<AppWindow
 			title={match(sortKey)
@@ -50,13 +55,13 @@ export const PlayerListPage = () => {
 			{players && filteredLogs && (
 				<ListGroup>
 					{(!sortKey || Object.keys(personalScores).length === 0
-						? players
+						? visiblePlayers
 						: ['count', 'score', 'average_score'].includes(sortKey)
-							? players.toSorted(
+							? visiblePlayers.toSorted(
 								(a, b) =>
 									personalScores[b.id][sortKey] - personalScores[a.id][sortKey],
 							)
-							: players.toSorted(
+							: visiblePlayers.toSorted(
 								(a, b) =>
 									personalScores[a.id][sortKey] - personalScores[b.id][sortKey],
 							)
